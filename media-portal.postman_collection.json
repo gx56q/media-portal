@@ -1,0 +1,275 @@
+{
+  "info": {
+    "name": "Медиапортал",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "articleId",
+      "value": ""
+    },
+    {
+      "key": "videoId",
+      "value": ""
+    },
+    {
+      "key": "podcastId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Статьи",
+      "item": [
+        {
+          "name": "Создать",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"articleId\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Трамвай вернулся на маршрут\",\n  \"text\": \"Движение восстановили после ремонта путей.\",\n  \"author\": \"Анна Орлова\",\n  \"publishedOn\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/articles"
+          }
+        },
+        {
+          "name": "Список",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/articles"
+          }
+        },
+        {
+          "name": "Получить по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/articles/{{articleId}}"
+          }
+        },
+        {
+          "name": "Обновить",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Трамвай вернулся на маршрут\",\n  \"text\": \"Движение восстановили. Интервал — 10 минут.\",\n  \"author\": \"Анна Орлова\",\n  \"publishedOn\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/articles/{{articleId}}"
+          }
+        },
+        {
+          "name": "Удалить",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/articles/{{articleId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Видео",
+      "item": [
+        {
+          "name": "Создать",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"videoId\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Репортаж с открытия выставки\",\n  \"url\": \"https://example.com/report.mp4\",\n  \"durationSeconds\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/videos"
+          }
+        },
+        {
+          "name": "Список",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videos"
+          }
+        },
+        {
+          "name": "Получить по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/videos/{{videoId}}"
+          }
+        },
+        {
+          "name": "Обновить",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Репортаж с открытия выставки\",\n  \"url\": \"https://example.com/report.mp4\",\n  \"durationSeconds\": 155\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/videos/{{videoId}}"
+          }
+        },
+        {
+          "name": "Удалить",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/videos/{{videoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Подкасты",
+      "item": [
+        {
+          "name": "Создать",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"podcastId\", pm.response.json().id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Город в эфире\",\n  \"episodes\": [\n    {\n      \"number\": 1,\n      \"title\": \"Что нового в городе\",\n      \"audioUrl\": \"https://example.com/city-1.mp3\",\n      \"durationSeconds\": 420\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/podcasts"
+          }
+        },
+        {
+          "name": "Список",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/podcasts"
+          }
+        },
+        {
+          "name": "Получить по ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
+          }
+        },
+        {
+          "name": "Обновить",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Город в эфире\",\n  \"episodes\": [\n    {\n      \"number\": 1,\n      \"title\": \"Что нового в городе\",\n      \"audioUrl\": \"https://example.com/city-1.mp3\",\n      \"durationSeconds\": 420\n    },\n    {\n      \"number\": 2,\n      \"title\": \"Вечерние новости\",\n      \"audioUrl\": \"https://example.com/city-2.mp3\",\n      \"durationSeconds\": 360\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
+          }
+        },
+        {
+          "name": "Удалить",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/podcasts/{{podcastId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
